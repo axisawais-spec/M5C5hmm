@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+</head>
+
+<body>
+    <form name="myform" onsubmit="return validateform()">
+        Item: <input type="text" name="item">
+        <input type="submit" value="Add">
+    </form>
+
+    <p id="message"></p>
+
+    <ul id="shoppinglist"></ul>
+
+    <script>
+        function validateform() {
+            var item = document.forms["myform"]["item"].value;
+
+            if (item == "") {
+                alert("Item must be filled out");
+                document.getElementById("message").innerHTML = "Item must be filled out";
+            } else {
+                var list = document.getElementById("shoppinglist");
+                var li = document.createElement("li");
+                li.innerHTML = item;
+                list.appendChild(li);
+                
+                document.forms["myform"]["item"].value = "";
+            }
+
+            return false;
+        }
+    </script>
+</body>
+
+</html>
